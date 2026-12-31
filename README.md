@@ -1,8 +1,10 @@
-﻿# 还是我 · StillMe
+# 还是我 · StillMe
 
 **换个窗口、换个模型，它还是它吗？**
 
 一页锚 + 十四道题，给你的 AI 做一次「换窗体检」。
+
+*English (short version): [README.en.md](README.en.md)*
 
 ---
 
