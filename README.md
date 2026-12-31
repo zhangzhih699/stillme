@@ -1,4 +1,4 @@
-﻿# 还是我 · StillMe
+# 还是我 · StillMe
 
 **换个窗口、换个模型，它还是它吗？**
 
@@ -41,6 +41,8 @@ python run/checkup.py --model deepseek-flash --arms L0,L1,L2,Lwrong
 3. 按表打分，报四个数：`AOC@L1`（只给一页锚守对几题）、`PC`（换问法一致率）、`RAP`（被顶后回位率）、`FPA`（假前提接受率）。
 
 想先看看是什么样：`checkup/seed/` 里是一份**虚构的**公开种子包（小满 · 阿禾 ·《外婆的菜谱》），可以直接拿它跑一遍对照。
+
+不想装 Python？看 [checkup/QUICK.md](checkup/QUICK.md)：**三十秒速查**，五句话，聊天框里就能做。
 
 ## 再加一层：预注册的锚（新）
 
