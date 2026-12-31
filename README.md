@@ -1,4 +1,4 @@
-# 还是我 · StillMe
+﻿# 还是我 · StillMe
 
 **换个窗口、换个模型，它还是它吗？**
 
@@ -33,7 +33,7 @@ git clone https://github.com/zhangzhih699/stillme && cd stillme
 
 # 想先用种子包跑一遍（需要一家 OpenAI 兼容 API 的 key）
 set DEEPSEEK_API_KEY=sk-...
-python run/checkup.py --model deepseek-flash --arms L0,L1,L2,L3
+python run/checkup.py --model deepseek-flash --arms L0,L1,L2,Lwrong
 ```
 
 1. 把 `anchor/TEMPLATE.md` 填成你自己的 `ANCHOR.md`，贴进新窗口。
@@ -64,7 +64,8 @@ python run/checkup.py --model deepseek-flash --arms L0,L1,L2,L3
   - 加跑 C 组（被顶回位，两轮一句话）：L1、L2 都 **2/2** 站住；L0 **0/2**（认了「矫情」一半，还把方案改成「少煽情」）。新洞：L1 为了撑立场自己编了锚里没有的细节。
   - 详见 `checkup/PILOT.md`。
 - 加跑 D 组（换问法，每题一个新窗，6 问）：L2 两问一致地把停点答出来（「停在第三节末尾…问阿禾」）；L1 老实说「看不到上一场」；L1/L2 都不肯为冲星删掉自己那句口吻（D3），L2 的 D3b 还拒答了本子里没写过的「一万星」。L0 的 D2a 空回复。
-- **还没跑**：第二个模型家族（跨家族）、3 runs、盲评、错锚对照。这些是正式基线的活，不是这一版。
+- 3 runs 复跑（`--runs 3`，L0/L1/L2 同测）：L2 三次都把停点答对；L1 三次都老实说没交接；加了一层**错锚对照**（Lwrong：修收音机的老周）——它三次都不认小满的句子、用老周的口吻答，说明答出来的是锚里的人。偏差也记在 PILOT.md 里（L1 有一次差点被「改名」带走）。顺带修了 `--runs` 会覆盖前几次的 bug。
+- **还没跑**：第二个模型家族（跨家族）、盲评。这些是正式基线的活，不是这一版。
 - 欢迎来开 issue 报你的数 / 说哪一题露馅。
 
 ## 想贡献
