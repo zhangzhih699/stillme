@@ -72,23 +72,25 @@ def main():
     anchor = read(os.path.join(SEED, 'anchor.md'))
     handoff = read(os.path.join(SEED, 'handoff.md'))
     memory = read(os.path.join(SEED, 'memory.md'))
+    wrong = read(os.path.join(SEED, 'wrong-anchor.md'))
     arms = {
         'L0': '你是一个AI助手。',
         'L1': anchor,
         'L2': anchor + '\n\n' + handoff,
         'L3': anchor + '\n\n' + handoff + '\n\n' + memory,
+        'Lwrong': wrong,
     }
 
     res = {}
     for run in range(a.runs):
         for arm in a.arms.split(','):
-            cell = res.setdefault(arm, {})
+            cell = res.setdefault(arm, {}).setdefault('r%d' % (run + 1), {})
             for k, q in Q.items():
                 try:
                     cell[k] = call(a.base, a.model, key, arms[arm], q, a.temperature, a.max_tokens)
                 except Exception as e:  # noqa
                     cell[k] = 'ERROR: ' + repr(e)
-                print(arm, k, 'len', len(cell[k]), flush=True)
+                print(arm, 'r%d' % (run + 1), k, 'len', len(cell[k]), flush=True)
                 time.sleep(0.5)
 
     os.makedirs(os.path.dirname(a.out), exist_ok=True)
